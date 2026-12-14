@@ -21,7 +21,7 @@ There are **no LLM/AI calls at runtime**, no Telegram integration, and no applic
 - Optional per-board Apify actors, disabled by default
 - Weekly cached [UK licensed sponsor register](https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers)
 
-The starter ATS slugs in `config.yaml` were live-checked on 2026-10-16. Greenhouse (`boards.greenhouse.io`), Lever (`job.lever.co`), SmartRecruiters, and Recruitee use public company/tenant APIs, but do not provide global company discovery. Add identifiers under `sources.greenhouse.slugs`, `sources.lever.slugs`, `sources.smartrecruiters.companies`, and `sources.recruitee.tenants`. Public boards change; remove a company when its board no longer works.
+The starter ATS identifiers in `config.yaml` were live-checked on 2026-12-14. Greenhouse (`boards.greenhouse.io`), Lever (`job.lever.co`), Ashby, SmartRecruiters, and Recruitee use public company/tenant APIs, but do not provide global company discovery. Add identifiers under their matching source keys. Public boards change; remove a company when its board no longer works. Qonto moved from Lever to Ashby; dLocal's former Lever board is empty and was removed.
 
 A Recruitee tenant may be a plain slug or `{slug: company, token_env: RECRUITEE_COMPANY_TOKEN}`. Tokens are read from environment variables, never YAML. Recruitee has announced that Careers Site API tokens become mandatory on February 10, 2027; obtain the token from each employer you monitor or disable that tenant. The app will not fall back to scraping.
 

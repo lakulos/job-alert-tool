@@ -28,7 +28,8 @@ def parse_datetime(value: Any, fallback: datetime | None = None) -> datetime:
             parsed = datetime.fromtimestamp(float(text), tz=UTC)
         else:
             try:
-                parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+                iso_text = re.sub(r"\s+UTC$", "+00:00", text, flags=re.IGNORECASE)
+                parsed = datetime.fromisoformat(iso_text.replace("Z", "+00:00"))
             except ValueError:
                 parsed = parsedate_to_datetime(text)
     elif fallback is not None:

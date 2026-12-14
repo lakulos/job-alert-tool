@@ -16,18 +16,18 @@ sources:
     slugs: [grafanalabs, datadog, elastic, fastly]
   lever:
     enabled: true
-    slugs: [palantir, qonto, dlocal]
+    slugs: [palantir]
   ashby:
     enabled: true
-    slugs: [deepgram, temporal, posthog, modal]
+    slugs: [deepgram, temporal, posthog, modal, qonto]
   smartrecruiters:
     enabled: true
     # Add public company identifiers from api.smartrecruiters.com career boards.
-    companies: []
+    companies: [SoftwareMind]
   recruitee:
     enabled: true
     # A tenant may be a slug or {slug: company, token_env: RECRUITEE_COMPANY_TOKEN}.
-    tenants: []
+    tenants: [tether]
   remote_ok:
     enabled: true
   jobicy:

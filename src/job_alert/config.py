@@ -97,9 +97,18 @@ def load_config(path: str | Path = "config.yaml") -> AppConfig:
     if not isinstance(link_validation_raw, dict):
         raise ConfigError("link_validation must be a mapping")
     try:
+        http_timeout = float(http_raw.get("timeout_seconds", 20))
+        http_retries = int(http_raw.get("retries", 2))
+    except (TypeError, ValueError) as exc:
+        raise ConfigError("http.timeout_seconds must be a number and http.retries must be an integer") from exc
+    try:
         link_timeout = float(link_validation_raw.get("timeout_seconds", 8))
     except (TypeError, ValueError) as exc:
         raise ConfigError("link_validation.timeout_seconds must be a number") from exc
+    if not math.isfinite(http_timeout) or http_timeout <= 0:
+        raise ConfigError("http.timeout_seconds must be a finite positive number")
+    if http_retries < 0:
+        raise ConfigError("http.retries must be zero or positive")
     if not math.isfinite(link_timeout) or link_timeout <= 0:
         raise ConfigError("link_validation.timeout_seconds must be a finite positive number")
     link_enabled = link_validation_raw.get("enabled", True)
@@ -133,8 +142,8 @@ def load_config(path: str | Path = "config.yaml") -> AppConfig:
         state_path=_resolve(base, str(loaded.get("state_path", ".cache/job-alert/state.sqlite3"))),
         cache_dir=_resolve(base, str(loaded.get("cache_dir", ".cache/job-alert"))),
         http=HttpConfig(
-            timeout_seconds=float(http_raw.get("timeout_seconds", 20)),
-            retries=int(http_raw.get("retries", 2)),
+            timeout_seconds=http_timeout,
+            retries=http_retries,
             user_agent=str(http_raw.get("user_agent", "job-alert/0.1")),
         ),
         link_validation=LinkValidationConfig(

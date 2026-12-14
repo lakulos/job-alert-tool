@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 
 from conftest import FIXTURES, NOW
 
@@ -13,6 +14,7 @@ from job_alert.sources.ats import (
     parse_recruitee,
     parse_smartrecruiters,
 )
+from job_alert.sources.common import parse_datetime
 from job_alert.sources.jooble import parse_jooble
 from job_alert.sources.myjobmag import parse_myjobmag
 from job_alert.sources.remote import (
@@ -55,6 +57,10 @@ def test_recruitee_parser_normalizes_locations():
     job = parse_recruitee(load("recruitee.json"), "example", NOW)[0]
     assert job.location == "Amsterdam, Netherlands"
     assert "Relocation support is provided" in job.description
+
+
+def test_parse_datetime_accepts_recruitee_utc_suffix():
+    assert parse_datetime("2026-12-07 13:44:02 UTC") == datetime(2026, 12, 7, 13, 44, 2, tzinfo=UTC)
 
 
 def test_remotive_parser_has_attribution():
